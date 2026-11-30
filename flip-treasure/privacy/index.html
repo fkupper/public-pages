@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy — Flip Treasure</title>
-  <meta name="description" content="Privacy policy for the Flip Treasure Android game: on-device saves, play statistics, and GameAnalytics.">
+  <meta name="description" content="Privacy policy for the Flip Treasure Android game: on-device saves, play statistics, bug reports, and leaderboards.">
   <link rel="stylesheet" href="../../css/site.css">
 </head>
 <body>
@@ -21,7 +21,7 @@
   <main class="wrap">
     <h1>Privacy policy</h1>
     <p class="lede">Flip Treasure (package name <code>in.pingul.flip</code>), published by Pingul.</p>
-    <p class="meta">Last updated: 25 October 2026</p>
+    <p class="meta">Last updated: 29 November 2026</p>
 
     <h2>Who we are</h2>
     <p>Pingul makes Flip Treasure, a single-player puzzle game for Android. This page describes how the game stores data on your device and what it sends over the network.</p>
@@ -35,55 +35,57 @@
     <p>If Android backup is enabled on your phone, Google may back up that local data with your Google account. That backup is controlled by Android / Google, not by a Pingul server.</p>
 
     <h2>Play statistics</h2>
-    <p>Release builds of Flip Treasure send anonymous play statistics so we can see how the voyage, islands, Port, and tools play. Play does not wait on this. The game works without a network connection; events that cannot be sent are not required for progress.</p>
-    <p>Nothing is sent until you answer Yes to the statistics question on first launch. You can turn statistics off again at any time from the menu.</p>
-    <p>We send, through GameAnalytics:</p>
+    <p>Release builds of Flip Treasure send anonymous play statistics so we can see how the voyage, islands, Port, and tools play, and balance the game. Play does not wait on this. The game works without a network connection; events that cannot be sent are not required for progress.</p>
+    <p>Nothing is sent until you answer Yes to the statistics question on first launch. You can turn statistics off again at any time from Settings.</p>
+    <p>Statistics go to one place: a statistics server that Pingul runs itself (using the open-source Talo backend). No third-party analytics service receives them. We send:</p>
     <ul>
-      <li>Voyage start, sinking, and winning, including doubloons held</li>
-      <li>Each island start, plunder, or sinking, including haul and how the island was plundered</li>
-      <li>Busts, Uncharted legs, and doubloons gained or spent (with a coarse reason such as plunder, a trinket, a tool, or a reroll)</li>
-      <li>Port offers shown and items bought, and tools used</li>
+      <li>A random install id that the game makes the first time statistics start. It is not linked to your name, Google account, or advertising id; the game never reads the advertising id. Reinstalling the app or clearing its data creates a new one.</li>
+      <li>Voyage start, sinking, and winning, and each island start, plunder, or sinking, including the haul and how the island was plundered</li>
+      <li>Each dig (where on the map, what was found, the score), each bust, and doubloons gained or spent</li>
+      <li>Port visits: offers shown, items bought, sold, moved, or used, and the items held at the end of a voyage</li>
+      <li>The spoils after a rival captain is beaten: the three rewards offered, the one you picked (or that you left them), what it gave you, and your hearts and doubloons before the pick</li>
+      <li>Voyage mode (random, daily, or a shared code), the voyage seed, play time in a voyage, and lifetime counts such as voyages played and best island</li>
       <li>First-time steps on an install (first dig, Set sail, Port, and opening the Pirate’s Code from the menu)</li>
-      <li>Whether the voyage is Uncharted, and whether a developer tool was used on it</li>
       <li>That a voyage save or profile could not be read, and similar game errors</li>
+      <li>Your in-game settings (sound and music volume, haptics, theme), the operating system name, the screen size, and the game version</li>
     </ul>
     <p>We do not send your name, email, contacts, photos, precise location, or the contents of other apps.</p>
+    <p>Like any web server, ours sees your IP address when the phone connects, which can show a rough country; the game does not send it as part of the statistics. Events are sent in batches; events made offline wait on your phone until the next time the game is online. If you turn statistics off, events that were still waiting on your phone are deleted and nothing more is sent.</p>
 
-    <h2>Our own statistics server</h2>
-    <p>With the same Yes, the game also sends more detailed gameplay events to a statistics server that Pingul runs itself (using the open-source Talo backend). No third party receives this data. It is used only to balance the game.</p>
+    <h2>Bug reports and ideas</h2>
+    <p>From Settings you can send us a bug report or an idea in your own words. A report is sent only when you tap Send, and only while play statistics are on. It goes to the same statistics server and contains:</p>
     <ul>
-      <li>A random install id that the game makes on first launch. It is not linked to your name, Google account, or advertising id. Reinstalling the app or clearing its data creates a new one.</li>
-      <li>Each dig (where on the map, what was found, the score), each island, bust, and plunder</li>
-      <li>Port visits: offers shown, items bought, sold, moved, or used, and the items held at the end of a voyage</li>
-      <li>Voyage mode (random, daily, or a shared code), the voyage seed, play time in a voyage, and lifetime counts such as voyages played and best island</li>
-      <li>Your in-game settings (sound and music volume, haptics, theme), the operating system name, and the game version</li>
+      <li>The note you wrote and the kind of report you chose (bug, QoL, feature, or other)</li>
+      <li>The voyage as it was when you opened the report (island, doubloons, items, and the voyage seed), and the screen you were on, so we can replay it</li>
+      <li>Your in-game settings (sound and music volume, haptics, and whether statistics are on) and the theme</li>
+      <li>Your phone model, the operating system name and version, the screen size, and the game version</li>
+      <li>The same random install id that play statistics use</li>
     </ul>
-    <p>Like any web server, it sees your IP address when the phone connects; the game does not send it as part of the statistics. Events are sent in batches; events made offline wait on your phone until the next time the game is online. If you turn statistics off, events that were still waiting on your phone are deleted and nothing more is sent.</p>
+    <p>Please do not put personal information in the note. A report that could not be sent is not kept on your phone.</p>
 
-    <h2>What GameAnalytics adds</h2>
-    <p>Statistics are processed by <a href="https://gameanalytics.com/">GameAnalytics</a>, a third-party analytics service. Their SDK also sends technical data so sessions can be counted, including device model, manufacturer, operating system version, app version, connection type (for example Wi‑Fi), timestamps, and a session id. The game turns off advertising id tracking in the GameAnalytics SDK.</p>
-    <p>GameAnalytics acts as a processor on our behalf. Their own policy is at <a href="https://gameanalytics.com/privacy">gameanalytics.com/privacy</a>.</p>
+    <h2>Leaderboards</h2>
+    <p>Anyone can view the leaderboards; viewing them sends nothing about you. To appear on them you sign in to Google Play Games. Only then does the game send to our server your Play Games player id, your Play Games gamer name (shown on the boards to other players), and your scores (the island reached and the haul, per daily voyage and of all time). This works whether play statistics are on or off. If you never sign in, nothing is posted.</p>
 
     <h2>Who we share data with</h2>
     <ul>
-      <li><strong>GameAnalytics</strong> — play statistics and the technical data above, to run the analytics service</li>
-      <li>Nobody receives the data on our own statistics server; it stays on infrastructure Pingul runs</li>
-      <li><strong>Google</strong> — as the operator of Google Play (distribution, crash and store services they provide) and, if you use it, Android backup of on-device saves</li>
+      <li>Nobody receives the data on our own server (statistics, bug reports, and leaderboard entries); it stays on infrastructure Pingul runs. Your gamer name and scores are visible to other players on the leaderboards.</li>
+      <li><strong>Google</strong> — as the operator of Google Play (distribution, crash and store services they provide), Google Play Games sign-in if you use it, and, if you use it, Android backup of on-device saves</li>
     </ul>
     <p>We do not sell your data. We do not use this information to show you third-party ads in Flip Treasure. This version of the game has no ads and no in-app purchases that go through a Pingul account.</p>
 
     <h2>Children</h2>
-    <p>Flip Treasure is not directed at children. We do not knowingly collect personal information from children. If you believe a child has used the game in a way that concerns you, contact us and we will delete analytics data we can identify.</p>
+    <p>Flip Treasure is not directed at children. We do not knowingly collect personal information from children. If you believe a child has used the game in a way that concerns you, contact us and we will delete data we can identify.</p>
 
     <h2>How long data is kept</h2>
-    <p>On-device saves stay until you clear the app’s data or uninstall. Analytics events are kept by GameAnalytics according to their retention practices and our use of their service (to understand how the game is played over time). Events on our own statistics server are kept for as long as they help us balance the game, and are deleted when they are no longer needed.</p>
+    <p>On-device saves stay until you clear the app’s data or uninstall. Statistics events and bug reports on our own server are kept for as long as they help us fix and balance the game, and are deleted when they are no longer needed. Leaderboard entries are kept while the leaderboards run.</p>
 
     <h2>Your choices</h2>
-    <p>Play statistics are off until you say Yes on first launch. You can turn them on or off at any time with the statistics switch in the menu. Turning them off stops all sending, to GameAnalytics and to our own server.</p>
-    <p>To ask what we hold or to ask us to delete analytics data we can identify, contact us using the details at the top of this page. We will need enough information to find the right records; we do not have your name on file.</p>
+    <p>Play statistics are off until you say Yes on first launch. You can turn them on or off at any time with the statistics switch in Settings. Turning them off stops all sending of statistics and bug reports.</p>
+    <p>Leaderboards use your Play Games sign-in; if you do not sign in, nothing is posted.</p>
+    <p>To ask what we hold or to ask us to delete data we can identify, contact us using the details at the top of this page. We will need enough information to find the right records; we do not have your name on file unless you posted to the leaderboards.</p>
 
     <h2>Permissions</h2>
-    <p>The app uses network access to send play statistics, and vibration for short haptic feedback. It does not need contacts, camera, microphone, or location permission.</p>
+    <p>The app uses network access to send play statistics and bug reports and to show the leaderboards, and vibration for short haptic feedback. It does not need contacts, camera, microphone, or location permission.</p>
 
     <h2>Changes</h2>
     <p>If this policy changes, we will update this page and the “Last updated” date. Material changes will also be reflected in the Google Play Data safety form where required.</p>
